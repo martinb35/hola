@@ -1542,4 +1542,82 @@ test("saved progress keeps retained answers when extra cards are removed", () =>
   assert.equal(b.run("state.index"), 1);
   assert.equal(b.run("state.draft"), "");
 });
+
+test("Important People is a separate 19-card lesson with all answers working both ways", () => {
+  const a = boot();
+  a.run("selectSet('importantPeople');renderVocabulary()");
+  assert.equal(a.run("state.order.length"), 19);
+  assert.equal(a.nodes.get("vocabulary").children.length, 19);
+  assert.equal(
+    a.run(
+      "SETS.importantPeople.cards.every(c=>grade(c.id,c.display.en,'en','importantPeople')&&grade(c.id,c.display.es,'es','importantPeople'))",
+    ),
+    true,
+  );
+  assert.equal(a.run("SETS.family.cards.length"), 15);
+  assert.equal(a.run("SETS.familyLife.cards.length"), 18);
+});
+test("Important People accepts listed alternatives, accentless answers and optional template slots", () => {
+  const a = boot();
+  for (const [id, answer] of [
+    ["my-best-friend", "mi mejor amigo"],
+    ["my-best-friend", "mi mejor amiga"],
+    ["my-best-friend", "mi mejor amigue"],
+    ["loves-me", "me ama"],
+    ["loves-me", "me quiere"],
+    ["who-important-to-you", "quien es importante para ti"],
+    ["family-is", "la familia es"],
+    ["my-person-important-because", "Mi madre es importante porque me ayuda"],
+    ["why-person-important", "Por que es importante tu madre"],
+  ])
+    assert.equal(
+      a.run(
+        "grade(" +
+          JSON.stringify(id) +
+          "," +
+          JSON.stringify(answer) +
+          ',"es","importantPeople")',
+      ),
+      true,
+      answer,
+    );
+  assert.equal(
+    a.run(
+      "grade('person-important-because','She is important because she helps me','en','importantPeople')",
+    ),
+    true,
+  );
+  assert.equal(
+    a.run("grade('loves-me','no me quiere','es','importantPeople')"),
+    false,
+  );
+  assert.equal(
+    a.run("grade('supports-me','me ayuda','es','importantPeople')"),
+    false,
+  );
+  assert.equal(
+    a.run("grade('understands-me','me entinde','es','importantPeople')"),
+    false,
+  );
+});
+test("Important People progress, feedback and missed rounds remain independent", () => {
+  const a = boot();
+  a.run(
+    "selectSet('familyLife');$('answer').value='existing draft';$('answer').oninput();selectSet('importantPeople');state=makeRound('es',['who-important-to-you'],'full','importantPeople');$('answer').value='quien es importante para ti';submit()",
+  );
+  assert.equal(
+    a.nodes.get("feedback").children[3].textContent,
+    "¿Quién es importante para ti?",
+  );
+  const b = boot(a.saved());
+  assert.equal(b.run("counts().correct"), 1);
+  b.run("submit()");
+  assert.equal(b.run("history[0].setId"), "importantPeople");
+  b.run(
+    "start(['helps-me']);$('unknown').onclick();submit();$('missed').onclick()",
+  );
+  assert.equal(b.run("state.order[0]"), "helps-me");
+  b.run("selectSet('familyLife')");
+  assert.equal(b.nodes.get("answer").value, "existing draft");
+});
 console.log(`\n${checks} checks passed.`);

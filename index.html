@@ -780,6 +780,7 @@
             <option value="languages">Languages and Communities</option>
             <option value="comparisons">Comparisons &amp; Free Time</option>
             <option value="family">Family</option>
+            <option value="importantPeople">Important People</option>
             <option value="familyLife">Family Life &amp; Descriptions</option>
           </select>
         </div>
@@ -5757,6 +5758,103 @@
                 },
               },
             },
+          ],
+        },
+        importantPeople: {
+          name: "Important People",
+          cards: [
+            vocabularyCard("family-is", "Family is …", "La familia es…", {
+              mode: "optional-slots",
+            }),
+            vocabularyCard(
+              "family-important-because",
+              "Family is important because…",
+              "La familia es importante porque…",
+              { mode: "optional-slots" },
+            ),
+            vocabularyCard(
+              "friends-important-because",
+              "Friends are important because…",
+              "Los amigos son importantes porque…",
+              { mode: "optional-slots" },
+            ),
+            vocabularyCard(
+              "all-need-someone",
+              "We all need someone.",
+              "Todos necesitamos a alguien.",
+            ),
+            vocabularyCard(
+              "all-need-love",
+              "We all need love.",
+              "Todos necesitamos amor.",
+            ),
+            vocabularyCard(
+              "friends-are-family",
+              "My friends are my family",
+              "Mis amigos son mi familia.",
+            ),
+            vocabularyCard(
+              "who-important-to-you",
+              "Who is important to you?",
+              "¿Quién es importante para ti?",
+            ),
+            vocabularyCard(
+              "my-person-important-because",
+              "My … is important because …",
+              "Mi … es importante porque …",
+              { mode: "optional-slots" },
+            ),
+            vocabularyCard(
+              "my-best-friend",
+              "my best friend",
+              "mi mejor amigo/a/gue",
+              {
+                acceptedEs: [
+                  "mi mejor amigo/a/gue",
+                  "mi mejor amigo",
+                  "mi mejor amiga",
+                  "mi mejor amigue",
+                ],
+              },
+            ),
+            vocabularyCard(
+              "why-person-important",
+              "Why is your … important?",
+              "¿Por qué es importante tu …?",
+              { mode: "optional-slots" },
+            ),
+            vocabularyCard(
+              "why-people-important",
+              "Why are your … important?",
+              "¿Por qué son importantes tus …?",
+              { mode: "optional-slots" },
+            ),
+            vocabularyCard(
+              "person-important-because",
+              "He/she is important because he/she …",
+              "Es importante porque …",
+              {
+                mode: "optional-slots",
+                acceptedEn: [
+                  "He/she is important because he/she …",
+                  "He is important because he …",
+                  "She is important because she …",
+                  "He is important because…",
+                  "She is important because…",
+                ],
+              },
+            ),
+            vocabularyCard("accepts-me", "accepts me", "me acepta"),
+            vocabularyCard("loves-me", "loves me", "me ama/me quiere", {
+              acceptedEs: ["me ama/me quiere", "me ama", "me quiere"],
+            }),
+            vocabularyCard("supports-me", "supports me", "me apoya"),
+            vocabularyCard("helps-me", "helps me", "me ayuda"),
+            vocabularyCard("nice-to-me", "is nice to me.", "es bueno conmigo", {
+              acceptedEn: ["is nice to me.", "is good to me."],
+            }),
+            vocabularyCard("understands-me", "understands me", "me entiende"),
+            vocabularyCard("makes-me-happy", "makes me happy", "me hace feliz"),
           ],
         },
         familyLife: {

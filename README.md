@@ -46,3 +46,5 @@ Run `npm test` for regression checks. After `npm install`, `npm run test:browser
 The 32 additions about descriptions, pets, activities and traditions are now a separate **Family, Pets & Traditions** lesson. **Family** retains its original 15 cards. Saved combined Family rounds are split between the lessons, preserving answers, current draft and feedback. Historical completed scores remain unchanged.
 
 **Family Life & Descriptions** is limited to the 18 requested worksheet entries, from “En la cultura…” through “simpático/a/que”. Extra pet, activity and tradition cards have been removed. Existing progress on retained words is preserved; simpático, simpática and simpátique are accepted.
+
+**Important People** is a separate 19-entry worksheet lesson about why family and friends matter. Accepts amigo/amiga/amigue and me ama/me quiere; template dots and endings are optional. The question uses standard Spanish “para ti” (without an accent on ti). Existing lessons and saved progress are unchanged.
