@@ -1267,6 +1267,28 @@ test("Pets & Descriptions includes all 19 requested pairs and accepted variants"
   assert.equal(a.run("grade(16,'verdes','en','pets')"), false);
 });
 
+test("Pets displayed alternatives and individual forms are accepted", () => {
+  const a = boot();
+  for (const [id, answers] of [
+    [12, ["pelo rojo, pelirrojo", "pelo rojo", "pelirrojo"]],
+    [15, ["verde(s)", "verde", "verdes"]],
+    [16, ["azul(es)", "azul", "azules"]],
+    [17, ["amarillo(s)", "amarillo", "amarillos"]],
+    [18, ["café(s), marrón (marrones)", "café", "cafés", "marrón", "marrones"]],
+  ]) {
+    for (const answer of answers)
+      assert.equal(
+        a.run(`grade(${id},${JSON.stringify(answer)},'es','pets')`),
+        true,
+        answer,
+      );
+  }
+  assert.equal(a.run("grade(16,'azuless','es','pets')"), false);
+  a.run("state=makeRound('es',[16],'full','pets');$('answer').value='azul(es)';submit()");
+  assert.equal(a.run("state.feedback.correct"), true);
+  assert.equal(a.run("counts().correct"), 1);
+});
+
 test("Comparisons includes 13 worksheet entries with accents and variants", () => {
   const a = boot();
   a.run("selectSet('comparisons')");
