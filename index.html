@@ -782,6 +782,7 @@
             <option value="family">Family</option>
             <option value="importantPeople">Important People</option>
             <option value="familyLife">Family Life &amp; Descriptions</option>
+            <option value="pets">Pets &amp; Descriptions</option>
           </select>
         </div>
         <div class="toolbar">
@@ -5989,6 +5990,95 @@
                   "simpática",
                   "simpátique",
                 ],
+              },
+            ),
+          ],
+        },
+        pets: {
+          name: "Pets & Descriptions",
+          cards: [
+            vocabularyCard("un-ave-1", "a bird", "Un ave"),
+            vocabularyCard("un-conejo-2", "a rabbit", "Un conejo"),
+            vocabularyCard("un-hamster-3", "a hamster", "Un hámster"),
+            vocabularyCard(
+              "tienes-una-mascota-4",
+              "Do you have a pet?",
+              "¿Tienes una mascota?",
+            ),
+            vocabularyCard(
+              "mi-gato-grande-5",
+              "My cat is… (big)",
+              "Mi gato es… (grande)",
+              {
+                acceptedEn: ["My cat is big"],
+                acceptedEs: ["Mi gato es grande"],
+                mode: "optional-slots",
+              },
+            ),
+            vocabularyCard("pequeno-6", "small", "pequeño", {
+              acceptedEs: ["pequeño", "pequeña"],
+            }),
+            vocabularyCard("mediano-7", "medium size", "mediano", {
+              acceptedEn: ["medium size", "medium-sized", "medium"],
+              acceptedEs: ["mediano", "mediana"],
+            }),
+            vocabularyCard("lindo-8", "cute", "lindo", {
+              acceptedEs: ["lindo", "linda"],
+            }),
+            vocabularyCard("flojo-9", "lazy", "flojo", {
+              acceptedEs: ["flojo", "floja"],
+            }),
+            vocabularyCard(
+              "tiene-pelo-largo-10",
+              "He, she, it has… (long hair)",
+              "Tiene… (pelo largo)",
+              {
+                acceptedEn: [
+                  "He, she, it has long hair",
+                  "He has long hair",
+                  "She has long hair",
+                  "It has long hair",
+                ],
+                acceptedEs: ["Tiene pelo largo"],
+                mode: "optional-slots",
+              },
+            ),
+            vocabularyCard("pelo-corto-11", "short hair", "pelo corto"),
+            vocabularyCard("pelo-blanco-12", "white hair", "pelo blanco"),
+            vocabularyCard("pelo-rojo-13", "red hair", "pelo rojo, pelirrojo", {
+              acceptedEs: ["pelo rojo", "pelirrojo"],
+            }),
+            vocabularyCard("pelo-tricolor-14", "calico", "pelo tricolor"),
+            vocabularyCard(
+              "tiene-ojos-negros-15",
+              "He, she, it has… (black) eyes",
+              "Tiene ojos… (negros)",
+              {
+                acceptedEn: [
+                  "He, she, it has black eyes",
+                  "He has black eyes",
+                  "She has black eyes",
+                  "It has black eyes",
+                ],
+                acceptedEs: ["Tiene ojos negros"],
+                mode: "optional-slots",
+              },
+            ),
+            vocabularyCard("verde-16", "green", "verde(s)", {
+              acceptedEs: ["verde", "verdes"],
+            }),
+            vocabularyCard("azul-17", "blue", "azul(es)", {
+              acceptedEs: ["azul", "azules"],
+            }),
+            vocabularyCard("amarillo-18", "yellow", "amarillo(s)", {
+              acceptedEs: ["amarillo", "amarillos"],
+            }),
+            vocabularyCard(
+              "cafe-marron-19",
+              "brown",
+              "café(s), marrón (marrones)",
+              {
+                acceptedEs: ["café", "cafés", "marrón", "marrones"],
               },
             ),
           ],

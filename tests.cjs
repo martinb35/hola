@@ -1166,6 +1166,107 @@ test("Languages and Communities progress persists independently", () => {
   assert.equal(b.nodes.get("answer").value, "everyday draft");
 });
 
+test("Pets & Descriptions includes all 19 requested pairs and accepted variants", () => {
+  const a = boot();
+  a.run("selectSet('pets')");
+  const pairs = [
+    ["a bird", "Un ave"],
+    ["a rabbit", "Un conejo"],
+    ["a hamster", "Un hámster"],
+    ["Do you have a pet?", "¿Tienes una mascota?"],
+    ["My cat is… (big)", "Mi gato es… (grande)"],
+    ["small", "pequeño"],
+    ["medium size", "mediano"],
+    ["cute", "lindo"],
+    ["lazy", "flojo"],
+    ["He, she, it has… (long hair)", "Tiene… (pelo largo)"],
+    ["short hair", "pelo corto"],
+    ["white hair", "pelo blanco"],
+    ["red hair", "pelo rojo, pelirrojo"],
+    ["calico", "pelo tricolor"],
+    ["He, she, it has… (black) eyes", "Tiene ojos… (negros)"],
+    ["green", "verde(s)"],
+    ["blue", "azul(es)"],
+    ["yellow", "amarillo(s)"],
+    ["brown", "café(s), marrón (marrones)"],
+  ];
+  assert.match(html, /<option value="pets">Pets &amp; Descriptions<\/option>/);
+  assert.deepEqual(
+    JSON.parse(
+      a.run(
+        "JSON.stringify(SETS.pets.cards.map(card=>[card.display.en,card.display.es]))",
+      ),
+    ),
+    pairs,
+  );
+  assert.equal(a.run("state.order.length"), 19);
+  a.run("renderVocabulary()");
+  assert.equal(a.nodes.get("vocabulary").children.length, 19);
+  assert.equal(
+    a.nodes.get("set-heading").textContent,
+    "Pets & Descriptions · 19 phrases",
+  );
+  const english = [
+    "a bird",
+    "a rabbit",
+    "a hamster",
+    "Do you have a pet?",
+    "My cat is big",
+    "small",
+    "medium size",
+    "cute",
+    "lazy",
+    "It has long hair",
+    "short hair",
+    "white hair",
+    "red hair",
+    "calico",
+    "It has black eyes",
+    "green",
+    "blue",
+    "yellow",
+    "brown",
+  ];
+  const spanish = [
+    "Un ave",
+    "Un conejo",
+    "Un hámster",
+    "¿Tienes una mascota?",
+    "Mi gato es grande",
+    "pequeña",
+    "mediana",
+    "linda",
+    "floja",
+    "Tiene pelo largo",
+    "pelo corto",
+    "pelo blanco",
+    "pelirrojo",
+    "pelo tricolor",
+    "Tiene ojos negros",
+    "verdes",
+    "azules",
+    "amarillos",
+    "marrones",
+  ];
+  pairs.forEach(([en, es], id) => {
+    const review = a.nodes.get("vocabulary").children[id].children[0].children;
+    assert.equal(review[0].textContent, en);
+    assert.equal(review[1].textContent, es);
+    assert.equal(
+      a.run(`grade(${id},${JSON.stringify(english[id])},'en','pets')`),
+      true,
+      english[id],
+    );
+    assert.equal(
+      a.run(`grade(${id},${JSON.stringify(spanish[id])},'es','pets')`),
+      true,
+      spanish[id],
+    );
+  });
+  assert.equal(a.run("grade(18,'marron','es','pets')"), true);
+  assert.equal(a.run("grade(16,'verdes','en','pets')"), false);
+});
+
 test("Comparisons includes 13 worksheet entries with accents and variants", () => {
   const a = boot();
   a.run("selectSet('comparisons')");
